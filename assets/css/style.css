@@ -207,7 +207,7 @@ h1 {
 
 h2 {
   font-weight: var(--fw-h2);
-  font-size: clamp(2.2rem, 4.5vw, 3rem);
+  font-size: 32px;
 }
 
 h3 {
@@ -454,6 +454,26 @@ p {
   gap: 1rem;
 }
 
+/* Consistent styling for header action buttons */
+.nav-actions .toggle-btn,
+.nav-actions .btn {
+  height: 42px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.nav-actions .toggle-btn {
+  width: 42px;
+  padding: 0;
+}
+
+.nav-actions .btn {
+  padding-inline: 1.5rem;
+}
+
 /* Toggles styling */
 .toggle-btn {
   width: 42px;
@@ -636,6 +656,28 @@ html[dir="rtl"] .mobile-drawer.open {
   border-color: var(--color-primary);
   background-color: rgba(37, 99, 235, 0.05);
   box-shadow: 0 4px 15px rgba(37, 99, 235, 0.1);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-outline:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  background-color: rgba(37, 99, 235, 0.05);
+  color: var(--color-primary);
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.1);
+}
+
+[data-theme="dark"] .btn-outline:hover {
+  border-color: var(--color-secondary);
+  background-color: rgba(124, 58, 237, 0.1);
+  color: var(--color-secondary);
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.2);
 }
 
 .btn-accent {
@@ -1353,15 +1395,15 @@ html[dir="rtl"] .auth-floating-actions {
   }
 }
 
-/* Ensure hero sections with background images have high text contrast in all modes */
-.hero-section h1,
-.hero-section-home2 h1,
-.hero-section-home2 .hero-heading-large {
+/* Ensure hero sections with background images have high text contrast in dark mode */
+[data-theme="dark"] .hero-section h1,
+[data-theme="dark"] .hero-section-home2 h1,
+[data-theme="dark"] .hero-section-home2 .hero-heading-large {
   color: #FFFFFF !important;
 }
 
-.hero-section p,
-.hero-section-home2 p {
+[data-theme="dark"] .hero-section p,
+[data-theme="dark"] .hero-section-home2 p {
   color: rgba(255, 255, 255, 0.85) !important;
 }
 
@@ -1390,17 +1432,17 @@ html[dir="rtl"] .auth-floating-actions {
 }
 
 /* 4) Hover state for secondary buttons in dark hero sections */
-.hero-section .btn-secondary,
-.hero-section-home2 .btn-secondary,
-.hero-split .btn-secondary {
+[data-theme="dark"] .hero-section .btn-secondary,
+[data-theme="dark"] .hero-section-home2 .btn-secondary,
+[data-theme="dark"] .hero-split .btn-secondary {
   background-color: rgba(255, 255, 255, 0.1);
   color: #FFFFFF;
   border-color: rgba(255, 255, 255, 0.2);
 }
 
-.hero-section .btn-secondary:hover,
-.hero-section-home2 .btn-secondary:hover,
-.hero-split .btn-secondary:hover {
+[data-theme="dark"] .hero-section .btn-secondary:hover,
+[data-theme="dark"] .hero-section-home2 .btn-secondary:hover,
+[data-theme="dark"] .hero-split .btn-secondary:hover {
   background-color: rgba(255, 255, 255, 0.2);
   color: #FFFFFF;
   border-color: #FFFFFF;
@@ -1493,5 +1535,45 @@ html[dir="rtl"] .auth-floating-actions {
     color: var(--color-text) !important;
     margin-bottom: 2rem;
   }
+}
+
+/* Hero background images for secondary pages */
+.feature-hero,
+.pricing-hero,
+.about-hero,
+.faq-hero,
+.contact-hero {
+  position: relative !important;
+  z-index: 1;
+}
+
+.feature-hero::before,
+.pricing-hero::before,
+.about-hero::before,
+.faq-hero::before,
+.contact-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  opacity: 0.15;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.feature-hero::before {
+  background: url('../image/features_hero_bg.png') no-repeat center center;
+}
+.pricing-hero::before {
+  background: url('../image/pricing_hero_bg.png') no-repeat center center;
+}
+.about-hero::before {
+  background: url('../image/about_hero_bg.png') no-repeat center center;
+}
+.faq-hero::before {
+  background: url('../image/faq_hero_bg.png') no-repeat center center;
+}
+.contact-hero::before {
+  background: url('../image/contact_hero_bg.png') no-repeat center center;
 }
 
