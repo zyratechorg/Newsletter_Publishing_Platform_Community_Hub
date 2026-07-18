@@ -127,11 +127,20 @@
     .comparison-table {
       width: 100%;
       border-collapse: collapse;
-      text-align: start;
     }
     .comparison-table th, .comparison-table td {
       padding: 1.25rem 1.5rem;
       border-bottom: 1px solid var(--color-border);
+    }
+    /* Align first column (Features) to the left/start */
+    .comparison-table th:first-child,
+    .comparison-table td:first-child {
+      text-align: start;
+    }
+    /* Align plan columns (Starter, Professional, Business) to the center */
+    .comparison-table th:not(:first-child),
+    .comparison-table td:not(:first-child) {
+      text-align: center;
     }
     .comparison-table th {
       background-color: var(--color-bg);
