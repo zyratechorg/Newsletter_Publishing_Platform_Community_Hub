@@ -205,14 +205,40 @@ h1 {
   font-size: clamp(2.8rem, 6vw, 4.5rem);
 }
 
-h2 {
+h2,
+.container h2,
+.container h3,
+.container .section-title,
+.container .social-proof-title,
+.container .section-heading,
+.section-spacing h2,
+.section-spacing h3,
+.glass-cta h2,
+.calc-box h2,
+.social-proof-title {
   font-weight: var(--fw-h2);
   font-size: 32px;
 }
 
 h3 {
   font-weight: var(--fw-h3);
-  font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+  font-size: clamp(1.4rem, 3.5vw, 32px);
+}
+
+@media (max-width: 768px) {
+  h2,
+  .container h2,
+  .container h3,
+  .container .section-title,
+  .container .social-proof-title,
+  .container .section-heading,
+  .section-spacing h2,
+  .section-spacing h3,
+  .glass-cta h2,
+  .calc-box h2,
+  .social-proof-title {
+    font-size: clamp(1.5rem, 5vw, 32px);
+  }
 }
 
 h4 {
